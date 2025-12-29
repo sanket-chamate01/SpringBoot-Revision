@@ -26,6 +26,7 @@ public class DemoController {
 
     Coach myCoach;
 
+    // constructor injection
     @Autowired
     public DemoController(Coach badmintonCoach){
         myCoach = badmintonCoach;
