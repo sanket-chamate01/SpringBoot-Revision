@@ -26,9 +26,15 @@ public class DemoController {
 
     Coach myCoach;
 
-    // constructor injection
+    // constructor injection for required dependencies
+//    @Autowired
+//    public DemoController(Coach badmintonCoach){
+//        myCoach = badmintonCoach;
+//    }
+
+    // setter injection for optional dependencies
     @Autowired
-    public DemoController(Coach badmintonCoach){
+    public void setMyCoach(Coach badmintonCoach){
         myCoach = badmintonCoach;
     }
 
