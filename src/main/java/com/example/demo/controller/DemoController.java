@@ -2,6 +2,7 @@ package com.example.demo.controller;
 
 import com.example.demo.service.Coach;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -25,18 +26,26 @@ public class DemoController {
     }
 
     Coach myCoach;
+    Coach anotherCoach;
 
-    // constructor injection for required dependencies
-//    @Autowired
-//    public DemoController(Coach badmintonCoach){
-//        myCoach = badmintonCoach;
-//    }
+//     constructor injection for required dependencies
+    @Autowired
+    public DemoController(@Qualifier("cricketCoach") Coach coach, @Qualifier("cricketCoach") Coach newAnotherCoach){
+        myCoach = coach;
+        anotherCoach = newAnotherCoach;
+    }
+
+    @GetMapping("/scope")
+    public String checkScope(){
+        return "Comparing beans: " + (myCoach == anotherCoach);
+    }
 
     // setter injection for optional dependencies
-    @Autowired
-    public void setMyCoach(Coach badmintonCoach){
-        myCoach = badmintonCoach;
-    }
+    // Since we have 2 services implementing Coach interface, use @Qualifier to specify which one
+//    @Autowired
+//    public void setMyCoach(@Qualifier("cricketCoach") Coach coach){
+//        myCoach = coach;
+//    }
 
     @GetMapping("/workout")
     public String dailyWorkout(){
